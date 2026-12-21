@@ -5,7 +5,6 @@ import {
   Delete,
   Get,
   Param,
-  ParseStringPipe,
   Patch,
   Post,
   Query,
@@ -18,38 +17,40 @@ import { QueryProductDto } from './dto/query-product.dto';
 
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+  ) {}
 
-  // Create product
+  // Create a new product
   @Post()
   create(@Body() dto: CreateProductDto) {
     return this.productsService.create(dto);
   }
 
-  // Get all products
+  // Get all products with search and pagination
   @Get()
   findAll(@Query() query: QueryProductDto) {
     return this.productsService.findAll(query);
   }
 
-  // Get product by ID
+  // Get a single product by ID
   @Get(':id')
-  findOne(@Param('id', ParseStringPipe) id: string) {
+  findOne(@Param('id') id: string) {
     return this.productsService.findOne(id);
   }
 
-  // Update product
+  // Update an existing product
   @Patch(':id')
   update(
-    @Param('id', ParseStringPipe) id: string,
+    @Param('id') id: string,
     @Body() dto: UpdateProductDto,
   ) {
     return this.productsService.update(id, dto);
   }
 
-  // Delete product
+  // Delete a product
   @Delete(':id')
-  remove(@Param('id', ParseStringPipe) id: string) {
+  remove(@Param('id') id: string) {
     return this.productsService.remove(id);
   }
 }
