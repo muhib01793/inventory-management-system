@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -53,7 +54,7 @@ export class CategoriesService {
     });
   }
 
-  // Get one category
+  // Get one category by ID
   async findOne(id: string) {
     const category = await this.prisma.category.findUnique({
       where: { id },
@@ -94,9 +95,16 @@ export class CategoriesService {
     }
   }
 
-  // Delete category
+  // Delete category safely
   async remove(id: string) {
-    await this.findOne(id);
+    const category = await this.findOne(id);
+
+    // Prevent deletion if products are linked
+    if (category.products.length > 0) {
+      throw new ConflictException(
+        'Cannot delete category because products are linked to it',
+      );
+    }
 
     await this.prisma.category.delete({
       where: { id },
