@@ -3,6 +3,17 @@ const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   'http://localhost:4000/api';
 
+// Category interface
+export interface Category {
+  id: string;
+  name: string;
+  createdAt?: string;
+  updatedAt?: string;
+  _count?: {
+    products: number;
+  };
+}
+
 // Product interface
 export interface Product {
   id: string;
@@ -14,15 +25,6 @@ export interface Product {
   unitPrice: number;
   categoryId: string | null;
   category?: Category | null;
-}
-
-// Category interface
-export interface Category {
-  id: string;
-  name: string;
-  _count?: {
-    products: number;
-  };
 }
 
 // Product list response
@@ -45,6 +47,11 @@ export interface ProductPayload {
   reorderLevel: number;
   unitPrice: number;
   categoryId?: string;
+}
+
+// Category form payload
+export interface CategoryPayload {
+  name: string;
 }
 
 // Generic API request
@@ -132,6 +139,39 @@ export async function deleteProduct(
 ): Promise<{ message: string }> {
   return apiRequest<{ message: string }>(
     `/products/${id}`,
+    {
+      method: 'DELETE',
+    },
+  );
+}
+
+// Create category
+export async function createCategory(
+  payload: CategoryPayload,
+): Promise<Category> {
+  return apiRequest<Category>('/categories', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+// Update category
+export async function updateCategory(
+  id: string,
+  payload: Partial<CategoryPayload>,
+): Promise<Category> {
+  return apiRequest<Category>(`/categories/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+}
+
+// Delete category
+export async function deleteCategory(
+  id: string,
+): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>(
+    `/categories/${id}`,
     {
       method: 'DELETE',
     },
