@@ -33,6 +33,17 @@ export interface Product {
   categoryId: string | null;
 }
 
+// Product pagination interface
+export interface ProductListResponse {
+  data: Product[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
+
 // Category interface
 export interface Category {
   id: string;
@@ -43,8 +54,8 @@ export interface Category {
 }
 
 // Get all products
-export async function getProducts(): Promise<Product[]> {
-  return apiRequest<Product[]>('/products');
+export async function getProducts(): Promise<ProductListResponse> {
+  return apiRequest<ProductListResponse>('/products');
 }
 
 // Get all categories
